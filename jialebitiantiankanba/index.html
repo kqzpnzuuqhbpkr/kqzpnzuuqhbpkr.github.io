@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加勒比天天看_加勒比地区每日资讯_海岛旅行文化观察</title>
+<meta name="description" content="加勒比天天看提供加勒比海岛旅行攻略、每日资讯、文化观察与航线船期速递，帮你看懂加勒比地区的出行与生活方式。">
+<link rel="canonical" href="https://www.caribbean-daily.example/">
+<meta name="theme-color" content="#0d3b52">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "加勒比天天看",
+  "url": "https://www.caribbean-daily.example/",
+  "inLanguage": "zh-CN",
+  "description": "加勒比天天看，聚焦加勒比地区的每日资讯、海岛旅行与文化观察。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "加勒比天天看编辑部"
+  }
+}
+</script>
+<style>
+:root{
+  --ink:#14323f;
+  --ink-soft:#3c5a68;
+  --paper:#ffffff;
+  --mist:#f2f8fa;
+  --sand:#f7f3ea;
+  --line:#d7e5ea;
+  --teal:#0e7c8a;
+  --teal-deep:#0a4f5c;
+  --coral:#e2603a;
+  --coral-soft:#ffe9e1;
+  --gold:#e0a52e;
+  --shadow:0 12px 30px rgba(10,60,75,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--mist);
+  line-height:1.75;
+  font-size:clamp(15px,0.6vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--teal-deep);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--coral);}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px;}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em;letter-spacing:.01em;}
+h2{font-size:clamp(1.4rem,1.2vw + 1.1rem,2rem);}
+h3{font-size:clamp(1.08rem,.6vw + .95rem,1.28rem);}
+p{margin:0 0 1em;color:var(--ink-soft);}
+.container{width:min(1200px,92vw);margin:0 auto;}
+
+/* ===== 顶部进度条 ===== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--coral));z-index:99;transition:width .1s linear;}
+
+/* ===== Header ===== */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;color:var(--teal-deep);letter-spacing:.04em;}
+.logo .dot{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--teal),var(--coral),var(--gold),var(--teal));display:inline-block;flex:none;}
+.menu{display:flex;align-items:center;gap:.2rem;list-style:none;margin:0;padding:0;}
+.menu a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.95rem;font-weight:600;color:var(--ink);
+  transition:background .2s,color .2s;
+}
+.menu a:hover,.menu a:focus-visible{background:var(--coral-soft);color:var(--coral);}
+.menu a.active{background:var(--teal);color:#fff;}
+.nav-tools{display:flex;align-items:center;gap:.6rem;}
+.search-box{position:relative;display:flex;align-items:center;}
+.search-box input{
+  width:clamp(140px,16vw,230px);padding:.5rem .8rem .5rem 2rem;border:1px solid var(--line);
+  border-radius:999px;font-size:.9rem;background:var(--mist);color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-box input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,124,138,.15);outline:none;background:#fff;}
+.search-box::before{content:"🔍";position:absolute;left:.65rem;font-size:.8rem;opacity:.7;pointer-events:none;}
+.burger{
+  display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;
+  cursor:pointer;font-size:1.1rem;color:var(--teal-deep);
+}
+#searchTip{font-size:.78rem;color:var(--coral);position:absolute;top:110%;right:0;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;}
+#searchTip.show{opacity:1;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    linear-gradient(120deg,rgba(8,45,58,.92) 0%,rgba(10,79,92,.78) 45%,rgba(226,96,58,.55) 100%),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  padding:clamp(3.2rem,7vw,6rem) 0 clamp(2.6rem,5vw,4.4rem);
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;}
+.hero h1{font-size:clamp(1.9rem,4vw,3.1rem);color:#fff;margin-bottom:.5rem;}
+.hero .tagline{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.25rem .9rem;font-size:.85rem;letter-spacing:.12em;margin-bottom:1rem;}
+.hero p{color:rgba(255,255,255,.9);max-width:38em;font-size:1.02rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.4rem;border-radius:999px;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(226,96,58,.35);}
+.btn-primary:hover{transform:translateY(-2px);color:#fff;box-shadow:0 12px 26px rgba(226,96,58,.45);}
+.btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;transform:translateY(-2px);}
+.hero-card{
+  background:rgba(255,255,255,.94);color:var(--ink);border-radius:var(--radius);padding:1.3rem 1.4rem;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.6);
+}
+.hero-card h2{font-size:1.05rem;margin-bottom:.7rem;color:var(--teal-deep);}
+.hero-card ul{margin:0;padding-left:1.1rem;font-size:.92rem;color:var(--ink-soft);}
+.hero-card li{margin-bottom:.35rem;}
+
+/* ===== Section 基础 ===== */
+section.block{padding:clamp(2.6rem,5vw,4.6rem) 0;}
+section.block:nth-of-type(even){background:var(--paper);}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:800;display:block;margin-bottom:.5rem;}
+.section-head{max-width:56em;margin-bottom:2rem;}
+.lead{font-size:1.05rem;}
+
+/* ===== 数据条 ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem;}
+.stat{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;text-align:center;
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.stat .num{font-size:1.8rem;font-weight:800;color:var(--teal);display:block;line-height:1.1;}
+.stat .lbl{font-size:.86rem;color:var(--ink-soft);}
+
+/* ===== 标签筛选 ===== */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem;}
+.chip{
+  padding:.4rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;
+}
+.chip:hover{border-color:var(--teal);color:var(--teal);}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff;}
+
+/* ===== 资讯卡片网格 ===== */
+.grid-news{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem;}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd6de;}
+.card .thumb{aspect-ratio:16/9;overflow:hidden;background:var(--mist);}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.card:hover .thumb img{transform:scale(1.06);}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1;}
+.tagrow{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem;}
+.tag{font-size:.72rem;font-weight:700;color:var(--teal-deep);background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:.12rem .6rem;}
+.card h3{font-size:1.05rem;margin-bottom:.4rem;}
+.card p{font-size:.9rem;margin-bottom:.9rem;}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:var(--ink-soft);}
+.mini-actions{display:flex;gap:.35rem;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .68rem;font-size:.78rem;
+  cursor:pointer;color:var(--ink-soft);font-family:inherit;display:inline-flex;align-items:center;gap:.3rem;transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--coral);color:var(--coral);}
+.icon-btn.liked{background:var(--coral);border-color:var(--coral);color:#fff;}
+.icon-btn.saved{background:var(--gold);border-color:var(--gold);color:#3a2c05;}
+.empty-msg{display:none;padding:2rem;text-align:center;color:var(--ink-soft);background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius);}
+
+/* ===== 深度专栏（图文左右） ===== */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;}
+.feature{
+  display:grid;grid-template-columns:110px 1fr;gap:1rem;background:var(--sand);border-radius:var(--radius);
+  padding:1.1rem;border:1px solid #e6dcc9;
+}
+.feature .thumb{width:110px;height:110px;border-radius:12px;overflow:hidden;}
+.feature .thumb img{width:100%;height:100%;object-fit:cover;}
+.feature h3{font-size:1.02rem;margin-bottom:.25rem;}
+.feature p{font-size:.88rem;margin-bottom:.4rem;}
+.more-btn{background:none;border:none;padding:0;color:var(--coral);font-weight:700;font-size:.86rem;cursor:pointer;font-family:inherit;}
+.more-btn:hover{text-decoration:underline;}
+.extra{display:none;font-size:.86rem;color:var(--ink-soft);margin-top:.5rem;border-top:1px dashed #d9cdb6;padding-top:.5rem;}
+.extra.open{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+
+/* ===== 行程表（表格） ===== */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:.92rem;}
+caption{text-align:left;padding:.9rem 1rem;font-weight:700;color:var(--teal-deep);background:var(--mist);}
+th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line);}
+th{background:#fbfdfe;color:var(--ink);font-weight:700;white-space:nowrap;}
+tbody tr:hover{background:#f6fbfc;}
+
+/* ===== FAQ ===== */
+.faq-list{display:grid;gap:.8rem;max-width:56em;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:none;padding:1rem 1.1rem;font-size:1rem;font-weight:700;
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;color:var(--ink);
+}
+.faq-q:hover{color:var(--teal);}
+.faq-q .arrow{transition:transform .25s;color:var(--coral);flex:none;}
+.faq-item.open .faq-q .arrow{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s ease;padding:0 1.1rem;}
+.faq-item.open .faq-a{max-height:320px;padding:0 1.1rem 1rem;}
+.faq-a p{font-size:.92rem;margin:0;}
+
+/* ===== 订阅 / CTA ===== */
+.cta{
+  background:linear-gradient(135deg,var(--teal-deep),var(--teal));color:#fff;border-radius:var(--radius);
+  padding:clamp(1.6rem,4vw,3rem);display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta h2{color:#fff;}
+.cta p{color:rgba(255,255,255,.88);}
+.subscribe{display:flex;gap:.5rem;flex-wrap:wrap;}
+.subscribe input{
+  flex:1;min-width:180px;padding:.75rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:.95rem;
+}
+.subscribe input::placeholder{color:rgba(255,255,255,.7);}
+.subscribe input:focus{outline:none;background:rgba(255,255,255,.2);border-color:#fff;}
+.form-msg{font-size:.85rem;margin-top:.6rem;color:#ffe9a8;min-height:1.2em;}
+
+/* ===== 页脚 ===== */
+footer.site{background:#0c2b37;color:rgba(255,255,255,.78);padding:3rem 0 1.6rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+footer.site a{color:rgba(255,255,255,.78);font-size:.9rem;}
+footer.site a:hover{color:var(--gold);}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;}
+footer.site p{color:rgba(255,255,255,.65);font-size:.88rem;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;}
+
+/* ===== 回到顶部 & Toast ===== */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;border:none;
+  background:var(--teal-deep);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{transform:translateY(-3px);background:var(--coral);}
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+  padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;box-shadow:var(--shadow);opacity:0;
+  pointer-events:none;transition:opacity .3s,transform .3s;z-index:70;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .cta{grid-template-columns:1fr;}
+  .menu a{padding:.4rem .6rem;font-size:.9rem;}
+}
+@media (max-width:768px){
+  .burger{display:block;}
+  .menu{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 6vw;
+  }
+  .menu.open{max-height:420px;padding:.6rem 6vw 1rem;}
+  .menu a{border-radius:10px;padding:.7rem .8rem;}
+  .nav-wrap{flex-wrap:wrap;}
+  .search-box input{width:150px;}
+  .feature{grid-template-columns:90px 1fr;}
+  .feature .thumb{width:90px;height:90px;}
+}
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr 1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .search-box input{width:120px;}
+  .card-foot{flex-direction:column;align-items:flex-start;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="加勒比天天看 首页">
+      <span class="dot" aria-hidden="true"></span>加勒比天天看
+    </a>
+
+    <nav aria-label="主导航">
+      <ul class="menu" id="menu">
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#news">每日资讯</a></li>
+        <li><a href="#culture">海岛文化</a></li>
+        <li><a href="#routes">航线船期</a></li>
+        <li><a href="#guide">旅行指南</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索岛屿、航线、专题" aria-label="站内搜索">
+        <span id="searchTip" role="status" aria-live="polite"></span>
+      </div>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="tagline">加勒比天天看 · 每日更新</span>
+        <h1>加勒比天天看：把加勒比海岛的风浪、船期与生活味，每天摆到你面前</h1>
+        <p>从巴巴多斯的蔗糖季风情到牙买加的音乐现场，从圣卢西亚的火山温泉到特立尼达的嘉年华节奏，加勒比天天看以中文视角记录海岛资讯、旅行实操与人文观察，让遥远的加勒比海变得日常可读、随时可用。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#news">查看今日资讯 →</a>
+          <a class="btn btn-ghost" href="#routes">航线与船期速查</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="今日加勒比速览">
+        <h2>今日速览 · 12月3日</h2>
+        <ul>
+          <li>岛间渡轮进入旱季增班期，热门航段建议提前三日预订。</li>
+          <li>圣卢西亚火山温泉区开放时间调整为早上七点至傍晚五点。</li>
+          <li>特立尼达嘉年华预热活动陆续启动，市区交通需预留时间。</li>
+          <li>多地离岛潜水点能见度回升，适合安排一日浮潜行程。</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="block" aria-label="平台数据概览">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">About</span>
+        <h2>加勒比天天看，一份常年更新的海岛中文读物</h2>
+        <p class="lead">我们把分散在十几个岛屿的船班、节庆、天气与生活信息，整理成可读、可查、可收藏的中文内容。无论你是准备一次加勒比海跳岛旅行，还是想长期关注这片海域的文化与生活，这里都能找到清晰、有画面的记录。加勒比天天看坚持实地视角，拒绝二手转述，每条资讯都标注来源与时间。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="num">32</span><span class="lbl">覆盖岛屿与港口</span></div>
+        <div class="stat"><span class="num">1,180+</span><span class="lbl">年度发布条目</span></div>
+        <div class="stat"><span class="num">7×24</span><span class="lbl">船期与天气更新</span></div>
+        <div class="stat"><span class="num">9</span><span class="lbl">长期协作驻地作者</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 每日资讯 -->
+  <section class="block" id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Daily</span>
+        <h2>加勒比每日资讯</h2>
+        <p class="lead">用标签筛选你关心的主题，搜索框可直接过滤标题与标签。每条资讯都带有可点击的点赞与收藏，方便你回头再读。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="资讯标签筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="航行">航行</button>
+        <button class="chip" data-filter="节庆">节庆</button>
+        <button class="chip" data-filter="生态">生态</button>
+        <button class="chip" data-filter="美食">美食</button>
+        <button class="chip" data-filter="住宿">住宿</button>
+      </div>
+
+      <div class="grid-news" id="newsGrid">
+
+        <article class="card" data-tags="航行">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=800&q=70" alt="加勒比海蓝色航道上的帆船与远处岛屿" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tagrow"><span class="tag">航行</span><span class="tag">船期</span></div>
+            <h3>岛间渡轮旱季增班，跳岛路线更灵活</h3>
+            <p>随着旱季到来，多条加勒比岛屿之间的渡轮航线加密班次，热门航段由每周两班提升至每周四班，旅客可更自由地安排一日往返或三日环线。</p>
+            <div class="card-foot">
+              <span>加勒比天天看 · 12/03</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" aria-pressed="false">👍 <span class="n">28</span></button>
+                <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="节庆">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=70" alt="加勒比节庆现场色彩鲜艳的服装与鼓手" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tagrow"><span class="tag">节庆</span><span class="tag">音乐</span></div>
+            <h3>嘉年华预热启动，街头乐队进入密集排练</h3>
+            <p>随着嘉年华季临近，多个岛屿的钢鼓乐队与雷鬼团体开始在广场公开排练，游客可免费围观，但需注意主城区封路时段与返程交通。</p>
+            <div class="card-foot">
+              <span>加勒比天天看 · 12/02</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" aria-pressed="false">👍 <span class="n">41</span></button>
+                <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="生态">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=70" alt="加勒比珊瑚礁附近清澈海水中的热带鱼群" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tagrow"><span class="tag">生态</span><span class="tag">潜水</span></div>
+            <h3>离岛潜水点能见度回升，浮潜窗口期来临</h3>
+            <p>海况转稳后，多处离岛礁区的能见度明显改善。驻地潜水中心建议选择清晨出海，避开正午人流，同时减少防晒霜对珊瑚礁的直接接触。</p>
+            <div class="card-foot">
+              <span>加勒比天天看 · 12/02</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" aria-pressed="false">👍 <span class="n">35</span></button>
+                <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="美食">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=70" alt="加勒比海鲜拼盘与青柠酱汁" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tagrow"><span class="tag">美食</span><span class="tag">夜市</span></div>
+            <h3>海鲜夜市延长营业，烤鱼与辣木汤成新宠</h3>
+            <p>滨海夜市的摊主把打烊时间推迟到深夜，现烤飞鱼配辣木汤、炸大蕉与酸柑橘汁成为人气组合，本地居民与外岛游客同场排队。</p>
+            <div class="card-foot">
+              <span>加勒比天天看 · 12/01</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" aria-pressed="false">👍 <span class="n">19</span></button>
+                <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="住宿">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=70" alt="面向加勒比海的木屋民宿与露台吊床" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tagrow"><span class="tag">住宿</span><span class="tag">民宿</span></div>
+            <h3>旱季家庭旅馆入住率走高，长住折扣成亮点</h3>
+            <p>岛内家庭旅馆在旺季前推出七天以上长住折扣，并提供厨房与洗衣设施，适合慢节奏的加勒比深度住宿体验，建议提前确认热水与网络稳定性。</p>
+            <div class="card-foot">
+              <span>加勒比天天看 · 12/01</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" aria-pressed="false">👍 <span class="n">24</span></button>
+                <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="航行">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=70" alt="热带岛屿海岸线与停泊的游艇" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tagrow"><span class="tag">航行</span><span class="tag">租船</span></div>
+            <h3>小型帆船租赁热门，船长陪同模式受青睐</h3>
+            <p>越来越多旅客选择带船长的小型帆船半日租赁，既保留自由航线又降低操作门槛。租赁方提醒，出海前需核对保险范围与救生设备清单。</p>
+            <div class="card-foot">
+              <span>加勒比天天看 · 11/30</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" aria-pressed="false">👍 <span class="n">17</span></button>
+                <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="empty-msg" id="emptyMsg">没有匹配的资讯，试试更换关键词或标签。</div>
+    </div>
+  </section>
+
+  <!-- 海岛文化 -->
+  <section class="block" id="culture">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Culture</span>
+        <h2>加勒比海岛文化观察</h2>
+        <p class="lead">海岛的魅力不止在沙滩与海风，更在钢鼓、蔗糖、渔歌和街角市场的日常。加勒比天天看的文化专栏，用短文与现场细节，讲这些岛屿如何生活、如何庆祝。</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=300&q=70" alt="钢鼓乐队成员在户外演奏加勒比钢鼓" loading="lazy"></div>
+          <div>
+            <h3>钢鼓的余音</h3>
+            <p>从废弃油桶到音域完整的乐器，钢鼓是加勒比海域最鲜明的声音记忆。</p>
+            <button class="more-btn" aria-expanded="false">展开细读 +</button>
+            <div class="extra">钢鼓的成形与沿岸制糖、炼油工业的兴衰紧密相关。今天许多社区乐队仍保持周末集体排练传统，游客可在傍晚的公共广场听到未经修饰的试音段落，那是理解当地节奏感最直接的方式。</div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=300&q=70" alt="加勒比沿海小镇的彩色木质房屋与街道" loading="lazy"></div>
+          <div>
+            <h3>港口小镇的慢时钟</h3>
+            <p>午后的港口小镇，渔船归航、摊贩收网，生活节奏比旅行攻略更值得记录。</p>
+            <button class="more-btn" aria-expanded="false">展开细读 +</button>
+            <div class="extra">多数港口小镇的日常围绕潮汐展开：清晨出海、正午卸货、傍晚修补渔网。对旅行者而言，避开正午的强光，在傍晚六点左右到码头走一圈，往往能遇到最真实的交谈与交易场景。</div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=300&q=70" alt="海岛市集上的热带水果与香料摊位" loading="lazy"></div>
+          <div>
+            <h3>香料与水果的市集</h3>
+            <p>肉豆蔻、肉桂、面包果与酸柑橘，市集是了解岛屿饮食谱系的入口。</p>
+            <button class="more-btn" aria-expanded="false">展开细读 +</button>
+            <div class="extra">在加勒比市集里，香料常按小袋售卖，摊主乐于讲解用法。购买面包果与香蕉时，可选择略青的果实带回民宿自行烹调，摊主通常会用纸包好并提醒保存期限。</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 航线船期 -->
+  <section class="block" id="routes">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Routes</span>
+        <h2>航线与船期速查表</h2>
+        <p class="lead">旱季为热门出行窗口，下表为参考性船期与航程时长，出行前请以港口现场与运营方公告为准。加勒比天天看会随运营调整同步更新。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>主要岛间航线参考（旱季常规班次）</caption>
+          <thead>
+            <tr><th scope="col">航段</th><th scope="col">常规班次</th><th scope="col">单程时长</th><th scope="col">建议</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>圣卢西亚 ↔ 巴巴多斯</td><td>每周 4 班</td><td>约 3.5 小时</td><td>提前三日订票，注意行李限重</td></tr>
+            <tr><td>格林纳达 ↔ 特立尼达</td><td>每周 3 班</td><td>约 4 小时</td><td>晕船者建议选择上午班次</td></tr>
+            <tr><td>牙买加 ↔ 开曼群岛</td><td>每周 2 班</td><td>约 5 小时</td><td>需预留出入境检查时间</td></tr>
+            <tr><td>圣文森特 ↔ 格林纳丁斯群岛</td><td>每日 1 至 2 班</td><td>约 1 至 2 小时</td><td>短线适合一日跳岛与浮潜</td></tr>
+            <tr><td>安提瓜 ↔ 蒙特塞拉特</td><td>每周 5 班</td><td>约 1.5 小时</td><td>火山周边行程可当日往返</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 旅行指南 -->
+  <section class="block" id="guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Guide</span>
+        <h2>加勒比海岛旅行实用指南</h2>
+        <p class="lead">把经验写成可执行的步骤：从抵达当天的适应安排，到预算控制与安全提示，帮助第一次前往加勒比海的旅行者少走弯路。</p>
+      </div>
+
+      <div class="grid-news">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=800&q=70" alt="加勒比机场到达厅外的热带棕榈与旅客" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tagrow"><span class="tag">抵达</span></div>
+            <h3>首日别急着赶行程</h3>
+            <p>抵达当天建议只安排住宿、超市补给与落日观景。热带午后紫外线强、时差与湿热度叠加，留出半天空白能显著降低旅途疲惫。</p>
+            <div class="card-foot"><span>加勒比天天看</span><span>阅读约 3 分钟</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=70" alt="加勒比海滩上的遮阳伞与沙滩椅" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tagrow"><span class="tag">预算</span></div>
+            <h3>预算怎么分配更从容</h3>
+            <p>把预算更多放在住宿与船票上，餐饮选择本地市场与街边摊，体验往往更好且花费更低。岛间交通预算建议预留弹性空间。</p>
+            <div class="card-foot"><span>加勒比天天看</span><span>阅读约 4 分钟</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1473186578172-c141e6798cf4?auto=format&fit=crop&w=800&q=70" alt="黄昏时分的加勒比港口与归航渔船" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tagrow"><span class="tag">安全</span></div>
+            <h3>夜间出行与水上安全</h3>
+            <p>夜间尽量走灯光充足的主路，随身物品简洁存放。水上活动务必确认救生设备与天气窗口，避免在能见度下降时独自下海。</p>
+            <div class="card-foot"><span>加勒比天天看</span><span>阅读约 3 分钟</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>加勒比天天看常见问答</h2>
+        <p class="lead">关于内容更新、船期查询、旅行准备与投稿的常见问题，点击问题即可展开查看。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">加勒比天天看的内容多久更新一次？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>资讯栏目按日更新，船期与天气类信息会随运营调整同步修订，通常每周复核两到三次，节庆与大型活动期间会加密更新频率。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">船期表可以直接作为出行依据吗？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>船期表为参考性信息，用于提前规划节奏。出行前请以港口现场公告和运营方的正式通知为准，并预留缓冲时间应对天气与班次调整。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">第一次去加勒比海，需要准备什么？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>建议准备轻薄透气衣物、可重复使用的水瓶、现金零钱、防晒与驱蚊用品，并确认证件与签证要求。行程上避免连续多日密集跳岛，留出休息日。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何向加勒比天天看提供线索或投稿？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>欢迎提交现场见闻、船期变动与节庆信息。请在内容中附上时间、地点与可核实来源，编辑团队会评估后决定是否采纳与署名。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block" aria-label="订阅加勒比天天看">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <span class="eyebrow" style="color:#ffe9a8">Subscribe</span>
+          <h2>订阅加勒比天天看，每日一条海岛速览</h2>
+          <p>留下邮箱，获取每日精选资讯、船期变动与节庆提醒。我们不做高频打扰，只在真正值得你知道的时候出现。</p>
+        </div>
+        <form class="subscribe" id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="输入你的邮箱地址" aria-label="邮箱地址" required>
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+      </div>
+      <p class="form-msg" id="subMsg" role="status" aria-live="polite" style="color:var(--teal-deep);font-size:.9rem;"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>加勒比天天看</h3>
+        <p>以中文视角记录加勒比地区的每日资讯、海岛文化与旅行实操。内容覆盖岛屿船期、节庆活动、生态观察与住宿美食，致力于提供清晰可信的中文参考。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#news">每日资讯</a></li>
+          <li><a href="#culture">海岛文化</a></li>
+          <li><a href="#routes">航线船期</a></li>
+          <li><a href="#guide">旅行指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门标签</h3>
+        <ul>
+          <li><a href="#news">跳岛航线</a></li>
+          <li><a href="#news">嘉年华节庆</a></li>
+          <li><a href="#news">珊瑚礁浮潜</a></li>
+          <li><a href="#guide">岛屿住宿</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与更新</h3>
+        <ul>
+          <li>编辑邮箱：editor@caribbean-daily.example</li>
+          <li>内容更新：每日</li>
+          <li>最近核订：2026年12月3日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 加勒比天天看 · 保留所有权利</span>
+      <span>本站船期与天气为参考信息，出行请以官方公告为准</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  var toastTimer;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 进度条 ---------- */
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.width = pct + '%';
+    if(h.scrollTop > 480){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var navLinks = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href');
+    return document.querySelector(id);
+  });
+  function highlight(){
+    var pos = window.scrollY + 140;
+    var current = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) current = i;
+    });
+    navLinks.forEach(function(a, i){
+      a.classList.toggle('active', i === current);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* ---------- 标签筛选 + 搜索过滤 ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#newsGrid .card'));
+  var emptyMsg = document.getElementById('emptyMsg');
+  var searchInput = document.getElementById('searchInput');
+  var searchTip = document.getElementById('searchTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '');
+      var text = (card.textContent || '').toLowerCase();
+      var tagOk = (activeFilter === 'all') || tags.indexOf(activeFilter) !== -1;
+      var kwOk = (kw === '') || text.indexOf(kw) !== -1;
+      var ok = tagOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyMsg.style.display = shown === 0 ? 'block' : 'none';
+    if(kw !== ''){
+      searchTip.textContent = shown > 0 ? ('找到 ' + shown + ' 条相关资讯') : '暂无匹配结果';
+      searchTip.classList.add('show');
+    } else {
+      searchTip.classList.remove('show');
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  var searchTimer;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 180);
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* ---------- 点赞 & 收藏 ---------- */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('.n');
+      var n = parseInt(span.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? n + 1 : n - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    });
+  });
+
+  document.querySelectorAll('.icon-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      toast(saved ? '已加入收藏，稍后可在收藏夹查看' : '已取消收藏');
+    });
+  });
+
+  /* ---------- 文化专栏展开 ---------- */
+  document.querySelectorAll('.more-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var extra = btn.parentElement.querySelector('.extra');
+      var open = extra.classList.toggle('open');
+      btn.textContent = open ? '收起内容 −' : '展开细读 +';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 订阅表单 ---------- */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (subEmail.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      subMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      subMsg.style.color = 'var(--coral)';
+      subEmail.focus();
+      return;
+    }
+    subMsg.textContent = '订阅成功！每日海岛速览将发送至 ' + v;
+    subMsg.style.color = 'var(--teal-deep)';
+    subForm.reset();
+    toast('订阅成功，感谢关注加勒比天天看');
+  });
+
+})();
+</script>
+</body>
+</html>
